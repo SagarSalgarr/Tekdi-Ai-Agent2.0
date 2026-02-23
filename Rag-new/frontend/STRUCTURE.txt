@@ -1,0 +1,25 @@
+"""Modern AI Frontend - React + Vite"""
+
+# This will be the frontend application structure
+# Creating package.json and initial setup
+
+FRONTEND_STRUCTURE = """
+frontend/
+  ├── package.json
+  ├── vite.config.js
+  ├── index.html
+  ├── src/
+  │   ├── main.jsx
+  │   ├── App.jsx
+  │   ├── index.css
+  │   ├── components/
+  │   │   ├── Chat.jsx
+  │   │   ├── Sidebar.jsx
+  │   │   ├── MessageBubble.jsx
+  │   │   ├── ClarificationPanel.jsx
+  │   │   └── SourceCard.jsx
+  │   ├── hooks/
+  │   │   └── useChat.js
+  │   └── utils/
+  │       └── api.js
+"""

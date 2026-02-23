@@ -1,0 +1,108 @@
+# System Configuration
+llm:
+  provider: gemini  # openai | anthropic | ollama | azure | gemini
+  model: gemini-pro
+  temperature: 0.7
+  max_tokens: 1000
+  fallbacks:
+    - ollama  # Fallback to local model if primary fails
+  
+  # Provider-specific configs
+  openai:
+    api_key: ${OPENAI_API_KEY}
+  
+  anthropic:
+    api_key: ${ANTHROPIC_API_KEY}
+  
+  gemini:
+    api_key: ${GEMINI_API_KEY}
+    model: gemini-pro
+  
+  ollama:
+    base_url: http://localhost:11434
+    model: llama3
+  
+  azure:
+    api_key: ${AZURE_OPENAI_KEY}
+    endpoint: ${AZURE_OPENAI_ENDPOINT}
+
+# Qdrant Vector Database
+qdrant:
+  host: localhost
+  port: 6333
+  collection: rag_documents
+  dense_vector_size: 384
+
+# Dense Embedding Configuration
+dense_encoder:
+  type: sentence_transformers  # sentence_transformers | openai | huggingface
+  model: all-MiniLM-L6-v2
+  dimension: 384
+
+# Document Chunking
+chunker:
+  chunk_size: 512
+  chunk_overlap: 50
+  min_chunk_size: 100
+
+# Retrieval Settings
+retrieval:
+  top_k: 5
+  hybrid_alpha: 0.7  # 1.0 = pure semantic, 0.0 = pure keyword
+  enable_reranking: true
+
+# Intelligence Settings
+intelligence:
+  max_clarification_questions: 3
+  context_sufficiency_threshold: 0.75
+  enable_self_verification: true
+  enable_chain_of_thought: true
+
+# Memory Settings
+memory:
+  stm_max_turns: 10
+  ltm_enabled: true
+  redis_host: localhost
+  redis_port: 6379
+
+# Cache Settings
+cache:
+  enabled: true
+  ttl_seconds: 3600
+  max_size_mb: 1000
+
+# API Settings
+api:
+  host: 0.0.0.0
+  port: 8000
+  cors_origins:
+    - http://localhost:3000
+  rate_limit: 100  # requests per minute
+
+# Storage (for documents)
+storage:
+  provider: local  # local | s3 | azure_blob
+  local:
+    base_path: ./data/documents
+  
+  s3:
+    bucket: ${S3_BUCKET}
+    region: us-east-1
+    access_key: ${AWS_ACCESS_KEY}
+    secret_key: ${AWS_SECRET_KEY}
+
+# Optional STT/TTS/Translation
+stt:
+  provider: whisper  # whisper | ai4bharat
+  whisper:
+    model: base
+
+tts:
+  provider: elevenlabs  # elevenlabs | ai4bharat
+  elevenlabs:
+    api_key: ${ELEVENLABS_API_KEY}
+
+translation:
+  provider: google  # google | azure | ai4bharat
+  google:
+    api_key: ${GOOGLE_TRANSLATE_KEY}
